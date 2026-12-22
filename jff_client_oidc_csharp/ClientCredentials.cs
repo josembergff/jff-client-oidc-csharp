@@ -112,7 +112,7 @@ namespace jff_client_oidc_csharp
                     dict.Add("client_secret", clientSecret);
                     if (scopes?.Any() == true)
                     {
-                        var uniqueScope = string.Join("", scopes);
+                        var uniqueScope = string.Join(" ", scopes);
                         dict.Add("scope", uniqueScope);
                     }
                     var req = new HttpRequestMessage(HttpMethod.Post, urlToken) { Content = new FormUrlEncodedContent(dict) };
